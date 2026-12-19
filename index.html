@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabula Numismatica - Sistema POS Taberna Romana (Siglo I d.C.)</title>
+  <div hidden>GNU GPL3, Generado con IA €(º_º)3</div hidden>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <h1>🏛️ Thermopolium Augusti — Tabula Rationum</h1>
+    <div class="header-info">
+      <span>Patrón: <strong>Reforma 23 a.C. (1 Denario = 16 Ases)</strong></span>
+      <span>1 Sextarius = 547 ml | 1 Libra = 327 g</span>
+      <button class="btn-header btn-save" onclick="PgRelay.exportToSqlFile()">Guardar dt.sql</button>
+      <label class="btn-header btn-load">
+        Cargar dt.sql
+        <input type="file" accept=".sql" style="display:none" onchange="handleSqlUpload(event)">
+      </label>
+      <button class="btn-header btn-reset" onclick="resetAll()">Reiniciar Día</button>
+    </div>
+  </header>
+  <div class="main-grid">
+    <!-- COLUMNA 1: INVENTARIO DE TABERNA -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>1. Despensa y Mostrador</span>
+        <span class="subtitle-muted">Stock editable</span>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+    <!-- COLUMNA 2: PEDIDO ACTUAL + ARCA DEL TABERNERO -->
+    <div class="middle-col">
+      <section class="panel">
+        <div class="panel-title">
+          <span>2. Cuenta del Cliente</span>
+          <button class="btn-mini btn-auto" onclick="clearOrder()">Vaciar</button>
+        </div>
+        <div class="order-list" id="order-list"></div>
+        <div class="order-total-box">
+          <div>
+            <div class="total-label">Total a Pagar</div>
+            <div class="total-ases" id="total-ases">0 Ases</div>
+          </div>
+          <div class="total-equiv" id="total-equiv">0.00 Denarios | 0.00 g Ag</div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">
+          <span>Arcula (Caja Disponible)</span>
+          <span class="subtitle-muted" id="arcula-total">Total: 0 Ases</span>
+        </div>
+        <div class="arcula-grid" id="arcula-grid"></div>
+      </section>
+    </div>
+    <!-- COLUMNA 3: PAGO Y VUELTO -->
+    <div class="right-col">
+      <section class="panel">
+        <div class="panel-title">
+          <span>3. Monedas del Cliente</span>
+          <button class="btn-mini btn-auto" onclick="clearPayment()">Limpiar</button>
+        </div>
+        <div class="payment-grid" id="payment-grid"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">
+          <span>4. Cálculo de Vuelto</span>
+          <span class="subtitle-gold" id="paid-display">Pagado: 0 Ases</span>
+        </div>
+        <div class="change-summary">
+          <span>Vuelto a devolver:</span>
+          <div>
+            <strong class="change-main" id="change-ases">0 Ases</strong>
+            <span class="change-sub" id="change-silver">(0.00 g Ag eq.)</span>
+          </div>
+        </div>
+        <div class="change-breakdown" id="change-breakdown"></div>
+        <div class="status-msg" id="status-msg"></div>
+        <button class="btn-cobrar" id="btn-cobrar" onclick="completeTransaction()" disabled>
+          Cerrar Venta y Guardar en BD
+        </button>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="relay.js"></script>
+<script src="app.js"></script>
+<!-- Cargar módulo autónomo de bloqueo de suspensión en pantalla completa (opcional) -->
+<script src="fullscreen-wakelock.js" defer></script>
+</body>
+</html>
